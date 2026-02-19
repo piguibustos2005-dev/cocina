@@ -1,0 +1,361 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+    background: #f5f5f7;
+    color: #111;
+    transition: 0.3s ease;
+}
+
+body {
+    padding-top: 120px;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 20px;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                background 0.3s ease,
+                box-shadow 0.3s ease;
+    z-index: 1000;
+}
+
+/* Cuando haces scroll */
+header.scrolled {
+    background: rgba(255,255,255,0.75);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+/* Cuando baja (ocultar) */
+header.hide {
+    transform: translateY(-100%);
+}
+
+
+
+
+h1 {
+    margin-bottom: 10px;
+}
+
+.menu {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.menu li {
+    cursor: pointer;
+    position: relative;
+    transition: 0.3s;
+}
+
+.menu li:hover {
+    color: #ff6b00;
+}
+
+.submenu {
+    display: none;
+    position: absolute;
+    top: 25px;
+    left: 0;
+    background: white;
+    padding: 10px;
+    list-style: none;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.dropdown:hover .submenu {
+    display: block;
+}
+
+.controls {
+    margin-top: 15px;
+    display: flex;
+    gap: 10px;
+}
+
+input {
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+
+button {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    background: #111;
+    color: white;
+}
+
+.recipes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 40px;
+}
+
+.card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    transition: 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.card h3 {
+    padding: 15px;
+}
+
+.dark {
+    background: #111;
+    color: white;
+}
+
+.dark header {
+    background: #1c1c1e;
+}
+
+.dark .card {
+    background: #1c1c1e;
+}
+/* MODAL PROFESIONAL */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(10px);
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+    background: white;
+    width: 90%;
+    max-width: 700px;
+    max-height: 85vh;
+    overflow-y: auto;
+    border-radius: 25px;
+    padding: 30px;
+    position: relative;
+    animation: slideUp 0.4s ease;
+}
+
+.modal-content img {
+    width: 100%;
+    border-radius: 20px;
+    margin-bottom: 20px;
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.modal h2 {
+    margin-bottom: 15px;
+}
+
+.modal ul {
+    margin-bottom: 20px;
+    padding-left: 20px;
+}
+
+.modal p {
+    line-height: 1.6;
+}
+
+/* Animaciones */
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+@keyframes slideUp {
+    from {transform: translateY(40px); opacity: 0;}
+    to {transform: translateY(0); opacity: 1;}
+}
+
+/* Dark Mode modal */
+
+.dark .modal-content {
+    background: #1c1c1e;
+    color: white;
+}
+body {
+    background: linear-gradient(to bottom, #f2f2f7, #e5e5ea);
+}
+
+.card {
+    border-radius: 28px;
+    backdrop-filter: blur(20px);
+}
+
+button {
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+h2 {
+    margin: 30px 0 10px 40px;
+}
+
+.card {
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.4s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+button {
+    transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+button:active {
+    transform: scale(0.95);
+}
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "San Francisco", sans-serif;
+    scroll-behavior: smooth;
+}
+
+.recipes {
+    padding-bottom: 80px;
+}
+
+.modal-content {
+    border-radius: 30px;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.25);
+}
+/* SPLASH */
+
+#splash {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, #ff6b00, #ff9f43);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 28px;
+    z-index: 2000;
+    animation: splashFade 1.5s ease forwards;
+}
+
+@keyframes splashFade {
+    0% {opacity: 1;}
+    80% {opacity: 1;}
+    100% {opacity: 0; visibility: hidden;}
+}
+.loader {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 40px;
+    border: 4px solid #ddd;
+    border-top: 4px solid #ff6b00;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    display: none;
+}
+
+@keyframes spin {
+    to { transform: translateX(-50%) rotate(360deg); }
+}
+.card {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+.popular {
+    background: linear-gradient(to bottom, #ffffff, #f2f2f7);
+    padding-bottom: 60px;
+}
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    height: 60px;
+    background: rgba(255,255,255,0.8);
+    backdrop-filter: blur(20px);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    font-size: 22px;
+    box-shadow: 0 -5px 20px rgba(0,0,0,0.08);
+}
+#app {
+    animation: fadeScreen 0.4s ease;
+}
+
+@keyframes fadeScreen {
+    from {opacity: 0; transform: translateY(10px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+.recipe-screen {
+    padding: 30px;
+    animation: fadeScreen 0.4s ease;
+}
+
+.back-btn {
+    margin-bottom: 20px;
+    padding: 8px 14px;
+    border-radius: 12px;
+}
+.island {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%) scale(0);
+    background: black;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 30px;
+    transition: all 0.4s ease;
+    z-index: 3000;
+}
+
+.island.show {
+    transform: translateX(-50%) scale(1);
+}

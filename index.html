@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<div id="app">
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<link rel="manifest" href="manifest.json">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cocina Pro</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="splash">
+    <div id="island" class="island">❤️ Guardado</div>
+
+    <div id="loader" class="loader"></div>
+
+    <h1>🇲🇽 Cocina Pro</h1>
+</div>
+
+<header>
+    <h1>🍽 Cocina Pro</h1>
+
+    <nav>
+        <ul class="menu">
+            <li>Desayuno</li>
+            <li>Comida</li>
+            <li>Cena</li>
+            <li class="dropdown">
+                Snacks ▼
+                <ul class="submenu">
+                    <li>Postres</li>
+                    <li>Dulces</li>
+                    <li>Pasteles</li>
+                    <li>Chatarra</li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+
+    <div class="controls">
+        <input type="text" id="search" placeholder="Buscar receta...">
+        <button onclick="toggleDarkMode()">🌙</button>
+
+<button class="login" onclick="toggleLogin()">Iniciar Sesión</button>
+    </div>
+</header>
+
+<section class="popular">
+    <h2>Recetas Populares</h2>
+    <div id="recipes" class="recipes"></div>
+    <section class="popular">
+    <h2>🏆 Recetas Más Populares de México</h2>
+    <div id="recipes" class="recipes"></div>
+</section>
+
+<section>
+    <h2 style="padding-left:40px;">❤️ Tus Favoritos</h2>
+    <div id="favorites" class="recipes"></div>
+</section>
+
+</section>
+
+<script src="app.js"></script>
+<!-- Modal Receta -->
+<div id="recipeModal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeModal()">×</span>
+        <div id="modalBody"></div>
+    </div>
+</div>
+<div id="loginModal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeLogin()">×</span>
+        <h2>Iniciar Sesión</h2>
+        <input type="text" id="username" placeholder="Usuario" style="width:100%;margin:10px 0;padding:10px;">
+        <button onclick="login()">Entrar</button>
+    </div>
+</div>
+<div class="bottom-nav">
+    <span>🏠</span>
+    <span>❤️</span>
+    <span>🔍</span>
+    <span>👤</span>
+</div>
+
+</body>
+</html></div>
